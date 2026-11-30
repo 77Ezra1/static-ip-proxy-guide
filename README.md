@@ -13,6 +13,19 @@ Mac 用 Clash Verge Rev，iPhone 用 Shadowrocket（小火箭）。两端各用�
 | Mac | [Clash Verge Rev 扩展脚本](templates/clash-verge-static-ip.example.js) | 「静态出口手动选择」组，或在 `GLOBAL` 中直接选某条静态链路 |
 | iPhone | [Shadowrocket 配置文件](templates/shadowrocket-static-ip.example.conf) | 「代理分组 → 前置线路」 |
 
+## 购买建议
+
+只需要 Mac 和 iPhone 共用一个固定出口时，先按 **1 个新加坡静态 ISP IP、SOCKS5、用户名和密码认证** 选购。已有能用的前置订阅可以继续用。静态代理购买页通常有多种产品，选 `Static Residential` 或 `ISP Proxies`，跳过 `Rotating Residential`。希望续费后保留同一地址时，确认保留规则，并关闭自动换 IP 选项。
+
+| 需求 | 建议 |
+| --- | --- |
+| 想复现本文用过的服务商 | 看 **Webshare 的 Static Residential**，下单时确认新加坡库存、起购量和总价。本文用 Webshare 的一条新加坡 SOCKS5 线路做了前置切换实测。其 Premium 和 Private 档有共享，要求独享时选 Dedicated。Dedicated 公开价目当前展示的最小档为 20 个 IP，个人只用一个时先核对实际起购量。 [新加坡产品页](https://www.webshare.io/proxy-locations/sg) · [套餐区别](https://help.webshare.io/en/articles/8625115-what-types-of-static-residential-proxies-do-you-have) · [Dedicated 价目](https://www.webshare.io/dedicated-static-residential-proxy) |
+| 想先短期试用 | 看 **IPRoyal 的 ISP Proxies**，结算时先选 Singapore、数量 1 和 24 小时档，确认库存和总价。官方支持 SOCKS5 和用户名密码认证。两台设备要同时在线时，核对订单的 `multi-device access` 选项。这个备选依据官网规格列出，本文尚未做实机验证。 [新加坡产品页](https://iproyal.com/proxies-by-location/asia/singapore/singapore/) · [ISP 价目](https://iproyal.com/isp-proxies/) · [购买与认证说明](https://help.iproyal.com/en/articles/7955587-how-to-use-isp-proxies) |
+
+如果还要买**前置订阅**，先选能短期试用、同时提供 Clash/Mihomo 和 Shadowrocket 格式的服务。确认桌面订阅含 `proxies` 节点，在手机上也能导入候选节点。从实际常用的网络选两条前置，分别测试完整链路，再决定是否续费。
+
+购买前还要按实际用途核对目标域名，尤其是支付页会跨域加载的情况。供应商可能限制部分网站。试用期内用两台设备各打开实际要用的页面，再做一次下文的出口 IP 对照。 [Webshare 受限网站说明](https://help.webshare.io/en/articles/8375298-are-there-any-blocked-websites-from-your-end)
+
 ## Mac · Clash Verge Rev
 
 原先的桌面方案为每条订阅节点生成一条静态链路，并用「静态出口自动选择」测速。每条链路的 `dialer-proxy` 指向不同的前置节点，出口地址、端口和凭据共用。公开模板沿用这套结构，增加「静态出口手动选择」，并把 IPPure 加入静态分流。原有订阅规则继续参与匹配，脚本会在它们之前插入静态域名和 YouTube 规则，并保留订阅已有的直连或拒绝兜底。 [上游项目](https://github.com/dingxiaopi/clash-verge-static-ip) · [Mihomo 的 dialer-proxy 文档](https://wiki.metacubex.one/config/proxies/dialer-proxy/)
