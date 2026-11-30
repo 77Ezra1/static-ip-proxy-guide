@@ -15,16 +15,31 @@ Mac 用 Clash Verge Rev，iPhone 用 Shadowrocket（小火箭）。两端各用�
 
 ## 购买建议
 
-只需要 Mac 和 iPhone 共用一个固定出口时，先按 **1 个新加坡静态 ISP IP、SOCKS5、用户名和密码认证** 选购。已有能用的前置订阅可以继续用。静态代理购买页通常有多种产品，选 `Static Residential` 或 `ISP Proxies`，跳过 `Rotating Residential`。希望续费后保留同一地址时，确认保留规则，并关闭自动换 IP 选项。
+Mac 和 iPhone 共用的最后一跳只需要 **1 个新加坡静态 ISP IP**。两端填写同一个 SOCKS5 地址、端口、用户名和密码。购买时找 `Static Residential` 或 `ISP Proxies`，跳过 `Rotating Residential`。已有能用的前置订阅可以继续用。
 
-| 需求 | 建议 |
-| --- | --- |
-| 想复现本文用过的服务商 | 看 **Webshare 的 Static Residential**，下单时确认新加坡库存、起购量和总价。本文用 Webshare 的一条新加坡 SOCKS5 线路做了前置切换实测。其 Premium 和 Private 档有共享，要求独享时选 Dedicated。Dedicated 公开价目当前展示的最小档为 20 个 IP，个人只用一个时先核对实际起购量。 [新加坡产品页](https://www.webshare.io/proxy-locations/sg) · [套餐区别](https://help.webshare.io/en/articles/8625115-what-types-of-static-residential-proxies-do-you-have) · [Dedicated 价目](https://www.webshare.io/dedicated-static-residential-proxy) |
-| 想先短期试用 | 看 **IPRoyal 的 ISP Proxies**，结算时先选 Singapore、数量 1 和 24 小时档，确认库存和总价。官方支持 SOCKS5 和用户名密码认证。两台设备要同时在线时，核对订单的 `multi-device access` 选项。这个备选依据官网规格列出，本文尚未做实机验证。 [新加坡产品页](https://iproyal.com/proxies-by-location/asia/singapore/singapore/) · [ISP 价目](https://iproyal.com/isp-proxies/) · [购买与认证说明](https://help.iproyal.com/en/articles/7955587-how-to-use-isp-proxies) |
+截至 2026 年 11 月 30 日，以下是官网公开展示的美元起价。新加坡库存、税费、加购和最终扣款金额须登录后看订单摘要。两家的未登录购买入口都先要求注册或登录，本次核对到入口和公开价目。
+
+| 服务商 | 下单选项 | 公开最低展示价 |
+| --- | --- | --- |
+| Webshare | `Static Residential` → `Shared`（Premium）→ 20 个 IP → 月付。在国家分配里指定 `Singapore`，至少分配 1 个。 | **US$6/月**，20 个共享静态 ISP IP。[产品价目和 Buy Now 入口](https://www.webshare.io/static-residential-proxy) |
+| Webshare 独享 | 有独享要求时选 `Dedicated Static Residential` → 20 个 IP → 月付，再指定 `Singapore`。 | **US$42/月**，20 个独享静态 ISP IP。[独享产品价目和 Buy Now 入口](https://www.webshare.io/dedicated-static-residential-proxy) |
+| IPRoyal | `ISP` → `Create a new order` → `Singapore` → `Quantity 1` → `24 Hours`。 | **US$1.80/24 小时起**，1 个 IP 的基础档。30 天公开价 **US$2.70/IP 起**。[ISP 价目](https://iproyal.com/isp-proxies/) · [进入购买后台](https://dashboard.iproyal.com/products/static-residential-proxies/) |
+
+### Webshare 怎么下单
+
+1. 在 `Static Residential` 产品页找到 `20` 和 `$6.00/mo` 那行，点 `Buy Now`。购买入口预选的是 20 个共享 ISP IP，国家仍需选择。已有账号时，从后台进入 `Plans & Pricing`，选 `Static Residential`。 [20 个共享 ISP IP 的官方结算入口](https://dashboard.webshare.io/express-checkout?autoRefreshFrequency=0&bandwidth=250&countries=%7B%7D&customAutomaticRefreshFrequencyPeriod=%22h%22&customProxyCount=100&customSubuserCount=3&is2xProxies=false&isCustomAutoRefreshFrequency=false&isCustomOnDemandRefreshes=false&isCustomProxyReplacements=false&isCustomSubuserCount=false&isHighConcurrency=false&isHighPriorityNetwork=false&isUnlimitedIpAuthorizations=false&isYearly=false&onDemandRefreshes=0&proxyCount=20&proxyReplacements=10&proxySubtype=%22isp%22&proxyType=%22shared%22&siteChecks=%5B%5D&source=static_resi_table_buy&subuserCount=3)
+2. 到 `Choose Proxy locations` 搜索 `Singapore`。点 `Add`，在 `Selected locations` 填数量，再看订单摘要。没有 `Singapore` 时，按当前套餐和库存处理。需要保留地址时，把自动更换功能关掉。 [国家分配说明](https://help.webshare.io/en/articles/17577830-which-locations-are-available-on-each-plan) · [共享与独享说明](https://help.webshare.io/en/articles/8625115-what-types-of-static-residential-proxies-do-you-have)
+3. 开通后从 `Proxy List` 复制分配到的静态代理地址、端口和认证信息。两端都选 SOCKS5 并使用同一条记录。 [Webshare 代理测试与凭据说明](https://help.webshare.io/en/articles/17731882-how-can-i-test-my-proxies-with-the-proxy-tester)
+
+### IPRoyal 怎么下单
+
+1. 打开 ISP 购买后台，登录后点 `ISP → Create a new order`。先选 `24 Hours`、`Singapore` 和 `Quantity 1`。在订单摘要确认实际报价。开通后到 `Proxy details` 选择 `SOCKS5`，复制地址、端口、用户名和密码。 [新加坡 ISP 产品](https://iproyal.com/proxies-by-location/asia/singapore/singapore/) · [下单与认证说明](https://help.iproyal.com/en/articles/7955587-how-to-use-isp-proxies)
+2. 两台设备要**同时**使用且走不同前置时，要按静态服务商看到的来源 IP 算。不同前置即使来自同一个家用 Wi-Fi，也可能让 IPRoyal 看到两个来源。ISP 基础档每个代理同一时间支持一个来源 IP。需要同时接入两个来源时选 `Multi-device access`，核对加购总价后再下单。表中的 US$1.80 起价对应基础档。 [IPRoyal 同时在线设备规则](https://help.iproyal.com/en/articles/7222115-how-many-devices-can-i-simultaneously-use-with-isp-proxies)
+3. 只试 24 小时，可在 `Order details` 关闭 `Subscription`，避免自动续订。准备续用同一个 IP 时，在订单到期前续费，并保持 `Fresh IPs every renewal` 关闭。 [续订说明](https://help.iproyal.com/en/articles/7827110-how-to-turn-on-subscription-for-isp-proxies) · [关闭订阅说明](https://help.iproyal.com/en/articles/10638146-how-to-cancel-isp-proxies-subscription)
 
 如果还要买**前置订阅**，先选能短期试用、同时提供 Clash/Mihomo 和 Shadowrocket 格式的服务。确认桌面订阅含 `proxies` 节点，在手机上也能导入候选节点。从实际常用的网络选两条前置，分别测试完整链路，再决定是否续费。
 
-购买前还要按实际用途核对目标域名，尤其是支付页会跨域加载的情况。供应商可能限制部分网站。试用期内用两台设备各打开实际要用的页面，再做一次下文的出口 IP 对照。 [Webshare 受限网站说明](https://help.webshare.io/en/articles/8375298-are-there-any-blocked-websites-from-your-end)
+购买前还要按实际用途核对目标域名，尤其是支付页会跨域加载的情况。供应商可能限制部分网站。本次在 Webshare 结算入口看到了安全支付组件加载失败的提示，未完成下单。试用期内用两台设备各打开实际要用的页面，再做一次出口 IP 对照。 [Webshare 受限网站说明](https://help.webshare.io/en/articles/8375298-are-there-any-blocked-websites-from-your-end)
 
 ## Mac · Clash Verge Rev
 
@@ -59,7 +74,12 @@ Mac 用 Clash Verge Rev，iPhone 用 Shadowrocket（小火箭）。两端各用�
 2. 打开 IP Coffee 的 Claude 检测页，查看「Claude AI 出口 IP」及「Cloudflare 出口 IP」。记下完整 IPv4。 [IP Coffee](https://ip.net.coffee/claude/)
 3. 换一条前置后刷新检测页，再比较完整 IPv4。也可以刷新 Claude 的诊断页，查看 `ip=` 和 `ts=`。新时间戳可以确认收到的是新一轮响应。 [Claude 诊断页](https://claude.ai/cdn-cgi/trace)
 
-实际在 iPhone 上从香港前置切到新加坡前置并重连后，Safari 两次访问 Claude 诊断页都返回了同一个新加坡静态 IPv4。两家检测网站也都能从手机打开，自动检测值与静态出口一致。Mac 公开模板使用 Clash Verge Rev 2.5.10 随附的 Mihomo 1.19.33 做配置和 `GLOBAL` 选项检查。出口 IP 一致是对测试请求的核验，支付表单和其他目标网站要单独验证。
+### 可行性实测
+
+- **iPhone 小火箭**已用原有 Webshare 静态出口切换两条前置。从香港前置切到新加坡前置并重连后，Safari 向 Claude 发出的两次请求显示同一个新加坡静态 IPv4。IPPure 和 IP Coffee 在手机上也都打开并自动显示同一地址。
+- **Mac 现用 Clash Verge Rev**通过本地混合代理端口访问 Claude、IPPure 和 IP Coffee 的诊断地址。三个请求均返回 HTTP 200，完整 IPv4 与 iPhone 上测到的静态出口一致。
+- **Mac 公开模板**通过了 Mihomo 1.19.33 配置校验及 `GLOBAL` 的 A/B 选择检查。本次在独立测试实例中尝试用两条真实线路切换，连接未跑通。Mac 的真实联网结果来自上面已部署的配置。
+- **IPRoyal** 的官方规格支持这套配置所用的 SOCKS5 和用户名密码认证。IPRoyal 实机连通、两端同时走不同前置、支付表单，均未验收。能查到相同出口只能确认测试请求的路由。 [IPRoyal ISP 配置说明](https://help.iproyal.com/en/articles/7955587-how-to-use-isp-proxies)
 
 ## 常见问题
 
