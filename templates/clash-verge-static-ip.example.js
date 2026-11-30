@@ -131,7 +131,8 @@ function main(config) {
     enable: true,
     nameserver: doh(normalGroup),
     "nameserver-policy": policy,
-    "proxy-server-nameserver": ["https://223.5.5.5/dns-query#DIRECT"],
+    // 前置节点的服务器域名单独使用系统 DNS，避免依赖单一 DoH 端点。
+    "proxy-server-nameserver": ["system"],
     "default-nameserver": ["https://223.5.5.5/dns-query"],
     "prefer-h3": false,
     fallback: [],
